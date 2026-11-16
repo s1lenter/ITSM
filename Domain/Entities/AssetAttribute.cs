@@ -1,22 +1,18 @@
+using System.ComponentModel.DataAnnotations;
+
 namespace Domain.Entities;
 
 public class AssetAttribute
 {
-    public Guid Id { get; private set; }
-    public string Name { get; set; }
-    public string DataType { get; set; }
-    public bool IsRequired { get; set; }
-
-    public Guid ClassId { get; set; }
+    [Key] public Guid Id { get; private set; } = Guid.NewGuid();
+    [Required] public long ClassId { get; set; }
     public AssetClass Class { get; set; } = null!;
-
-    public Guid ReferenceId { get; set; }
-    public Reference Reference { get; set; } = null!;
-
-    public ICollection<AssetAttributeValue> AttributeValues { get; set; }
-
-    public AssetAttribute()
-    {
-        Id = Guid.NewGuid();
-    }
+    [Required, MaxLength(150)]
+    public string Name { get; set; } = string.Empty;
+    [Required, MaxLength(50)]
+    public string DataType { get; set; } = string.Empty;
+    public bool IsRequired { get; set; }
+    public Guid? ReferenceId { get; set; }
+    public Reference? Reference { get; set; }
+    public ICollection<AssetAttributeValue> AttributeValues { get; set; } = [];
 }

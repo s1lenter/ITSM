@@ -1,28 +1,22 @@
+using System.ComponentModel.DataAnnotations;
 namespace Domain.Entities;
-
 public class AssetHistory
 {
-    public Guid Id { get; private set; }
-    public string Details { get; set; }
-    public DateTime CreatedAt { get; set; }
-
+    [Key]
+    public Guid Id { get; private set; } = Guid.NewGuid();
+    [Required]
     public Guid AssetId { get; set; }
     public Asset Asset { get; set; } = null!;
-
-    public Guid EventTypeId { get; set; }
+    [Required]
+    public long EventTypeId { get; set; }
     public EventType EventType { get; set; } = null!;
-
-    public Guid ActorId { get; set; }
-    public User Actor { get; set; } = null!;
-
-    public Guid MovementId { get; set; }
-    public AssetMovement Movement { get; set; } = null!;
-
-    public Guid TicketId { get; set; }
-    public Ticket Ticket { get; set; }
-
-    public AssetHistory()
-    {
-        Id = Guid.NewGuid();
-    }
+    public Guid? ActorId { get; set; }
+    public User? Actor { get; set; }
+    public Guid? MovementId { get; set; }
+    public AssetMovement? Movement { get; set; }
+    public Guid? TicketId { get; set; }
+    public Ticket? Ticket { get; set; }
+    [MaxLength(4000)]
+    public string? Details { get; set; }
+    public DateTime CreatedAt { get; set; }
 }

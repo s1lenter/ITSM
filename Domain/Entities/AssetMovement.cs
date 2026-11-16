@@ -1,35 +1,26 @@
+using System.ComponentModel.DataAnnotations;
 namespace Domain.Entities;
-
 public class AssetMovement
 {
-    public Guid Id { get; private set; }
-    public DateTime CreatedAt { get; set; }
-
+    [Key]
+    public Guid Id { get; private set; } = Guid.NewGuid();
+    [Required]
     public Guid AssetId { get; set; }
     public Asset Asset { get; set; } = null!;
-
+    [Required]
     public Guid MoveTypeId { get; set; }
     public MoveType MoveType { get; set; } = null!;
-
-    public Guid PerformerId { get; set; }
+    [Required]
+    public Guid PerformedById { get; set; }
     public User Performer { get; set; } = null!;
-
-    public Guid FromUserId { get; set; }
-    public User FromUser { get; set; } = null!;
-
-    public Guid ToUserId { get; set; }
-    public User ToUser { get; set; } = null!;
-
-    public Guid FromValueId { get; set; }
-    public ReferenceValue FromValue { get; set; } = null!;
-
-    public Guid ToValueId { get; set; }
-    public ReferenceValue ToValue { get; set; } = null!;
-
-    public ICollection<AssetHistory> AssetHistory { get; set; }
-
-    public AssetMovement()
-    {
-        Id = new Guid();
-    }
+    public Guid? FromUserId { get; set; }
+    public User? FromUser { get; set; }
+    public Guid? ToUserId { get; set; }
+    public User? ToUser { get; set; }
+    public Guid? FromValueId { get; set; }
+    public ReferenceValue? FromValue { get; set; }
+    public Guid? ToValueId { get; set; }
+    public ReferenceValue? ToValue { get; set; }
+    public DateTime CreatedAt { get; set; }
+    public ICollection<AssetHistory> AssetHistory { get; set; } = [];
 }

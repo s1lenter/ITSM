@@ -1,14 +1,11 @@
+using System.ComponentModel.DataAnnotations;
 namespace Domain.Entities;
-
 public class MoveType
 {
-    public Guid Id { get; private set; }
-    public string Name { get; set; }
+    [Key]
+    public Guid Id { get; private set; } = Guid.NewGuid();
+    [Required, MaxLength(100)]
+    public string Name { get; set; } = string.Empty;
 
-    public ICollection<AssetMovement> AssetMovements { get; set; }
-
-    public MoveType()
-    {
-        Id = Guid.NewGuid();
-    }
+    public ICollection<AssetMovement> AssetMovements { get; set; } = [];
 }

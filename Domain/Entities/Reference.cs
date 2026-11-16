@@ -1,15 +1,13 @@
+using System.ComponentModel.DataAnnotations;
 namespace Domain.Entities;
-
 public class Reference
 {
-    public Guid Id { get; private set; }
-    public string Name { get; set; }
+    [Key]
+    public Guid Id { get; private set; } = Guid.NewGuid();
+    [Required, MaxLength(150)]
+    public string Name { get; set; } = string.Empty;
     public bool IsSystem { get; set; }
-
-    public AssetAttribute AssetAttribute { get; set; }
-
-    public Reference()
-    {
-        Id = Guid.NewGuid();
-    }
+    public ICollection<ReferenceValue> Values { get; set; } = [];
+    public ICollection<AssetAttribute> AssetAttributes { get; set; } = [];
+    public ICollection<FormField> FormFields { get; set; } = [];
 }

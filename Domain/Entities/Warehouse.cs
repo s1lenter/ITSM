@@ -1,14 +1,10 @@
+using System.ComponentModel.DataAnnotations;
 namespace Domain.Entities;
-
 public class Warehouse
 {
-    public Guid Id { get; private set; }
-    public string Name { get; set; }
-
-    public ICollection<Asset> Assets { get; set; }
-
-    public Warehouse()
-    {
-        Id = Guid.NewGuid();
-    }
+    [Key]
+    public Guid Id { get; private set; } = Guid.NewGuid();
+    [Required, MaxLength(150)]
+    public string Name { get; set; } = string.Empty;
+    public ICollection<Asset> Assets { get; set; } = [];
 }

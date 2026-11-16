@@ -1,14 +1,11 @@
+using System.ComponentModel.DataAnnotations;
 namespace Domain.Entities;
-
 public class EventType
 {
-    public Guid Id { get; private set; }
-    public string Name { get; set; }
+    [Key]
+    public long Id { get; private set; }
+    [Required, MaxLength(100)]
+    public string Name { get; set; } = string.Empty;
 
-    public ICollection<AssetHistory> AssetHistory { get; set; }
-
-    public EventType()
-    {
-        Id = Guid.NewGuid();
-    }
+    public ICollection<AssetHistory> AssetHistory { get; set; } = [];
 }
