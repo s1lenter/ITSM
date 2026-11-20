@@ -17,6 +17,7 @@ public static class DependencyInjection
         });
 
         services.AddScoped<IAssetRepository, AssetRepository>();
+        services.AddScoped<IAssetClassRepository, AssetClassRepository>();
 
         return services;
     }
