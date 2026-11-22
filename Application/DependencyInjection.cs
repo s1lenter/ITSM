@@ -1,5 +1,6 @@
 using Application.Features.AssetClasses;
 using Application.Features.Assets;
+using Application.Features.Stages;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Application;
@@ -10,6 +11,7 @@ public static class DependencyInjection
     {
         services.AddScoped<IAssetService, AssetService>();
         services.AddScoped<IAssetClassService, AssetClassService>();
+        services.AddScoped<IStageService, StageService>();
 
         return services;
     }
