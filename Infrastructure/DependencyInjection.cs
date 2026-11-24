@@ -19,6 +19,7 @@ public static class DependencyInjection
         services.AddScoped<IAssetRepository, AssetRepository>();
         services.AddScoped<IAssetClassRepository, AssetClassRepository>();
         services.AddScoped<IStageRepository, StageRepository>();
+        services.AddScoped<IWarehouseRepository, WarehouseRepository>();
 
         return services;
     }
