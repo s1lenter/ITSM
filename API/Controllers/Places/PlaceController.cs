@@ -1,0 +1,60 @@
+using Application.DTOs.Places;
+using Application.Features.Places;
+using Microsoft.AspNetCore.Mvc;
+
+namespace API.Controllers.Places;
+
+[ApiController]
+[Route("api/places")]
+public sealed class PlaceController : ControllerBase
+{
+    private readonly IPlaceService _service;
+    public PlaceController(IPlaceService service) => _service = service;
+
+    [HttpGet]
+    public async Task<ActionResult<IReadOnlyList<PlaceResponse>>> GetAll(CancellationToken cancellationToken)
+    {
+        var result = await _service.GetAllAsync(cancellationToken);
+        return Ok(result);
+    }
+
+    [HttpGet("{id:guid}")]
+    public async Task<IActionResult> GetById(Guid id, CancellationToken cancellationToken)
+    {
+        var result = await _service.GetByIdAsync(id, cancellationToken);
+        if (result.IsFailure)
+        {
+            return NotFound(result.Error);
+        }
+        return Ok(result.Value);
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> Create(CreatePlaceRequest request, CancellationToken cancellationToken)
+    {
+        var result = await _service.CreateAsync(request, cancellationToken);
+        return CreatedAtAction(nameof(GetById), new { id = result.Id }, result);
+    }
+
+    [HttpPut("{id:guid}")]
+    public async Task<IActionResult> Update(Guid id, UpdatePlaceRequest request, CancellationToken cancellationToken)
+    {
+        var result = await _service.UpdateAsync(id, request, cancellationToken);
+        if (result.IsFailure)
+        {
+            return NotFound(result.Error);
+        }
+        return Ok(result.Value);
+    }
+
+    [HttpDelete("{id:guid}")]
+    public async Task<IActionResult> Delete(Guid id, CancellationToken cancellationToken)
+    {
+        var result = await _service.DeleteAsync(id, cancellationToken);
+        if (result.IsFailure)
+        {
+            return NotFound(result.Error);
+        }
+        return NoContent();
+    }
+}
