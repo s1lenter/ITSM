@@ -1,6 +1,9 @@
 using Application.Features.AssetClasses;
 using Application.Features.Assets;
 using Application.Features.Places;
+using Application.Features.Departments;
+using Application.Features.EventTypes;
+using Application.Features.MoveTypes;
 using Application.Features.Stages;
 using Application.Features.Warehouses;
 using Microsoft.Extensions.DependencyInjection;
@@ -16,6 +19,7 @@ public static class DependencyInjection
         services.AddScoped<IStageService, StageService>();
         services.AddScoped<IWarehouseService, WarehouseService>();
         services.AddScoped<IPlaceService, PlaceService>();
+        services.AddScoped<IDepartmentService, DepartmentService>();
 
         return services;
     }
