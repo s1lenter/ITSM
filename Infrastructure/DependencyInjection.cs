@@ -1,4 +1,5 @@
 using Application.Features.EventTypes;
+using Application.Features.MoveTypes;
 using Application.Interfaces.Repositories;
 using Application.Interfaces.Repositories;
 using Infrastructure.Persistence;
@@ -25,6 +26,7 @@ public static class DependencyInjection
         services.AddScoped<IPlaceRepository, PlaceRepository>();
         services.AddScoped<IDepartmentRepository, DepartmentRepository>();
         services.AddScoped<IEventTypeService, EventTypeService>();
+        services.AddScoped<IMoveTypeService, MoveTypeService>();
 
         return services;
     }
