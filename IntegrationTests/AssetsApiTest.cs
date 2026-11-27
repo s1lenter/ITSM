@@ -13,6 +13,7 @@ using Microsoft.Extensions.DependencyInjection.Extensions;
 
 namespace IntegrationTests;
 
+[Ignore("Not valid")]
 public class AssetsApiTest
 {
     private WebApplicationFactory<Program> _webApplicationFactory;

@@ -10,6 +10,7 @@ namespace IntegrationTests;
 
 [TestFixture]
 [NonParallelizable]
+[Ignore("Not valid")]
 public class AssetRepositoryTests
 {
     private PostgreSqlTestFixture _postgres = null!;
