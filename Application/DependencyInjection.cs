@@ -20,6 +20,7 @@ public static class DependencyInjection
         services.AddScoped<IWarehouseService, WarehouseService>();
         services.AddScoped<IPlaceService, PlaceService>();
         services.AddScoped<IDepartmentService, DepartmentService>();
+        services.AddScoped<IEventTypeService, EventTypeService>();
 
         return services;
     }
